@@ -48,9 +48,9 @@ $$("[data-start]").forEach((ev) => {
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const body = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FDMI//Events//EN",
-      "BEGIN:VEVENT", "UID:at-his-feet-2026@fdmi",
+      "BEGIN:VEVENT", `UID:${ev.dataset.uid || "at-his-feet-2026"}@fdmi`,
       `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
-      "SUMMARY:At His Feet: worship all night (FDMI)",
+      `SUMMARY:${ev.dataset.title || "At His Feet: worship all night"} (FDMI)`,
       "LOCATION:Church premises\\, last stop Adjen-Kotoku\\, next to Pick N Nikki School\\, Accra",
       "DESCRIPTION:Call 059 660 9093 or 020 171 3589",
       "END:VEVENT", "END:VCALENDAR",

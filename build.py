@@ -163,6 +163,9 @@ ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None, flyer
     ("29 to 31 Dec 2026", "What Says Thou: Twenty Twenty-Seven",
      "Three nights with Bishop Victor Annan to close the year and hear what God says about 2027. Monday 29 to Wednesday 31 December, 6:30 PM each night, at the church premises.",
      ("events.html#what-says-thou", "Event details"), "assets/flyers/what-says-thou.jpg"),
+    ("31 Dec 2026", "31st Crossover Night",
+     "Cross over into 2027 with us on Thursday 31 December from 6:30 PM at the church premises. Theme: What Says Thou 2027. With Bishop Victor Annan.",
+     ("events.html#crossover-night", "Event details"), "assets/flyers/crossover-night.jpg"),
     ("Ongoing", "Church building project",
      f"The ground breaking and project launch for our new church building, the FDMI Solution Center, took place on Sunday 25 October 2026. Watch the project film below. To give towards the building, speak to the Church Secretary after service or call {phones_html()}.",
      ("#project-film", "Watch the project film"), None),
@@ -175,6 +178,7 @@ ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None, flyer
 ]
 
 SUMMARIES = {  # short versions of announcements for the home page
+    "31st Crossover Night": "Cross over into 2027 with us on 31 December from 6:30 PM.",
     "Our month of Faithfulness": "December is our month of Faithfulness. Join us at every service.",
     "What Says Thou: Twenty Twenty-Seven": "Three nights to close the year, 29 to 31 December, 6:30 PM each night.",
     "At His Feet: worship all night": "A night of worship on Friday 4 December from 8:00 PM. Everyone is welcome.",
@@ -377,6 +381,37 @@ def page(file, title, desc, body, og=None, preload=None, extra_ld=None):
 '''
 
 
+
+def crossover_section(tint=False):
+    return f'''<section class="crossover" id="crossover-night" data-start="2026-12-31T18:30:00Z" data-end="2027-01-01T01:00:00Z" data-uid="crossover-night-2026" data-title="31st Crossover Night: What Says Thou 2027">
+  <div class="narrow crossover-grid">
+    <a class="crossover-flyer" href="assets/flyers/crossover-night.jpg" data-lightbox>
+      <img src="assets/flyers/crossover-night.jpg" alt="31st Crossover Night flyer: Honey Night, theme What Says Thou 2027, Thursday 31st December 2026, 6:30 PM, with Bishop Victor Annan" loading="lazy">
+    </a>
+    <div class="crossover-body">
+      <p class="kicker kicker-left kicker-light">Cross over with us</p>
+      <h2>31st Crossover Night</h2>
+      <p class="crossover-tag">Honey Night &middot; Theme: <em>What Says Thou 2027</em></p>
+      <p class="crossover-copy">End 2026 in the presence of God and step into 2027 with His word over your life. Join Bishop Victor Annan and the FDMI family for the crossover service.</p>
+      <div class="count-tiles" data-tiles aria-label="Time until Crossover Night">
+        <div><b data-u="d">--</b><span>Days</span></div>
+        <div><b data-u="h">--</b><span>Hours</span></div>
+        <div><b data-u="m">--</b><span>Minutes</span></div>
+      </div>
+      <p class="count-msg" data-countdown></p>
+      <dl class="crossover-facts">
+        <div><dt>Date</dt><dd>Thursday 31 December 2026</dd></div>
+        <div><dt>Time</dt><dd>6:30 PM into the new year</dd></div>
+        <div><dt>Venue</dt><dd>Church premises, last stop Adjen-Kotoku, next to Pick N Nikki School</dd></div>
+      </dl>
+      <div class="crossover-actions">
+        <a class="btn btn-gold" data-ics href="#" download="crossover-night.ics">Add to calendar</a>
+        <a class="btn btn-ghost" href="{DIRECTIONS}">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>'''
+
 def event_feature(mode="full"):
     e = EVENT
     full = mode == "full"
@@ -537,6 +572,8 @@ pages["index.html"] = page("index.html", "Home",
     </article>
   </div>
 </section>
+
+{crossover_section()}
 
 <section class="h-sec h-tint" id="times">
   <div class="narrow">
@@ -988,7 +1025,9 @@ pages["events.html"] = page("events.html", "Events",
   </div>
 </section>
 
-<section class="h-sec h-tint">
+{crossover_section()}
+
+<section class="h-sec">
   <div class="narrow">
     {head_c("Also coming up", "What Says Thou", "Twenty Twenty-Seven")}
     <article class="card event-page-card" id="what-says-thou">
@@ -999,7 +1038,7 @@ pages["events.html"] = page("events.html", "Events",
       <div class="card-body">
         <p class="kicker kicker-left">Crossover nights</p>
         <h3 class="event-h">Three nights to close the year</h3>
-        <p class="muted">Hear what God says about 2027, with Bishop Victor Annan.</p>
+        <p class="muted">Hear what God says about 2027, with Bishop Victor Annan. The series ends with the <a href="#crossover-night">31st Crossover Night</a>.</p>
         <dl class="facts event-facts">
           <div><dt>Dates</dt><dd>Monday 29 to Wednesday 31 December 2026</dd></div>
           <div><dt>Time</dt><dd>6:30 PM each night</dd></div>
@@ -1052,7 +1091,7 @@ pages["events.html"] = page("events.html", "Events",
 </section>
 
 {cta("Bring someone with you", "Share this event with family and friends, or ask us about upcoming programmes.", wa("Hello, I would like to know about upcoming programmes at FDMI."), "Ask on WhatsApp")}
-{LIGHTBOX}''', extra_ld=[event_ld(), {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
+{LIGHTBOX}''', extra_ld=[event_ld(), {"@type": "Event", "@id": f"{SITE}/events.html#crossover-night", "name": "31st Crossover Night: What Says Thou 2027", "description": "The crossover service into 2027 with Bishop Victor Annan. Theme: What Says Thou 2027.", "startDate": "2026-12-31T18:30:00+00:00", "endDate": "2027-01-01T01:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/crossover-night.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}, {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
 
 # ---------------------------------------------------------------- Announcements
 def ann_card(d, t, b, l, flyer):
@@ -1245,6 +1284,7 @@ The sub-communities around the church, the youth and the children, training them
 ## Upcoming events
 - At His Feet, worship all night: Friday 4 December 2026 from 8:00 PM at the church premises.
 - What Says Thou (Twenty Twenty-Seven): 29 to 31 December 2026, 6:30 PM each night, at the church premises.
+- 31st Crossover Night (Honey Night), theme What Says Thou 2027: Thursday 31 December 2026 from 6:30 PM.
 - December 2026 is the church's month of Faithfulness.
 
 ## Church office
