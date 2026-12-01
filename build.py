@@ -12,6 +12,7 @@ SITE = "https://fdmi-church.vercel.app"
 WA_NUM = "233596609093"
 WA = f"https://wa.me/{WA_NUM}"
 PHONES = [("059 660 9093", "+233596609093"), ("020 171 3589", "+233201713589")]
+OFFICE_HOURS = "Wednesdays and Fridays, 10:00 AM to 4:00 PM"
 ADDRESS = "Last stop, Adjen-Kotoku, next to Pick N Nikki School, Accra"
 LAT, LNG = "5.74170883", "-0.35696792"  # from GhanaPostGPS GW-0706-5202
 GPS = "GW-0706-5202"
@@ -19,7 +20,7 @@ GPS_URL = "https://ghanapostgps.com/map/?gps=GW07065202"
 DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&amp;destination={LAT},{LNG}"
 SOCIAL = [
     ("YouTube", "https://www.youtube.com/results?search_query=faith+demonstration+ministries+victor+annan"),
-    ("Facebook", "https://www.facebook.com/search/top?q=FAITH%20Demonstration%20Ministries%20International"),
+    ("Facebook", "https://www.facebook.com/search/top?q=Apostle%20Victor%20Annan"),
     ("Instagram", "https://www.instagram.com/apostlevictorannan"),
     ("TikTok", "https://www.tiktok.com/@apostlevictorannan"),
 ]
@@ -152,22 +153,30 @@ EVENT = {
     "with": "Bishop Victor Annan, Rev. Mrs Natalie Annan, Rose Adjei, Anita Binney, Pastor Albert Abekah, Lady Rev. Nana Serwaa Yeboah, Nana Ama and Abore Junior",
 }
 
-ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None)
+ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None, flyer or None)
+    ("December 2026", "Our month of Faithfulness",
+     "December is our month of Faithfulness. Join us at every service this month as we thank God for His faithfulness and stay faithful to Him.",
+     ("visit.html#times", "Service times"), "assets/flyers/month-of-faithfulness.jpg"),
     ("4 Dec 2026", "At His Feet: worship all night",
      "Join us on Friday 4 December from 8:00 PM for a night of worship with Bishop Victor Annan, Rev. Mrs Natalie Annan, Rose Adjei, Anita Binney and other ministers. Everyone is welcome.",
-     ("events.html", "Event details")),
+     ("events.html#at-his-feet", "Event details"), "assets/at-his-feet-flyer.jpg"),
+    ("29 to 31 Dec 2026", "What Says Thou: Twenty Twenty-Seven",
+     "Three nights with Bishop Victor Annan to close the year and hear what God says about 2027. Monday 29 to Wednesday 31 December, 6:30 PM each night, at the church premises.",
+     ("events.html#what-says-thou", "Event details"), "assets/flyers/what-says-thou.jpg"),
     ("Ongoing", "Church building project",
-     f"We are raising support to build a permanent home for the church. To give towards the church project, speak to the Church Secretary after service or call {phones_html()}.",
-     None),
+     f"The ground breaking and project launch for our new church building, the FDMI Solution Center, took place on Sunday 25 October 2026. Watch the project film below. To give towards the building, speak to the Church Secretary after service or call {phones_html()}.",
+     ("#project-film", "Watch the project film"), None),
     ("Ongoing", "Send your prayer requests",
      "You can send a prayer request at any time on WhatsApp. Our ministers pray over every request.",
-     (wa("Hello, I would like to send a prayer request."), "Send a prayer request")),
-    ("Updated", "Church phone numbers",
-     f"You can reach the church on {phones_html()}. WhatsApp messages go to 059 660 9093.",
-     None),
+     (wa("Hello, I would like to send a prayer request."), "Send a prayer request"), None),
+    ("Updated", "Church office hours and phone numbers",
+     f"The church office is open on Wednesdays and Fridays, 10:00 AM to 4:00 PM. You can reach the church on {phones_html()}. WhatsApp messages go to 059 660 9093.",
+     None, None),
 ]
 
 SUMMARIES = {  # short versions of announcements for the home page
+    "Our month of Faithfulness": "December is our month of Faithfulness. Join us at every service.",
+    "What Says Thou: Twenty Twenty-Seven": "Three nights to close the year, 29 to 31 December, 6:30 PM each night.",
     "At His Feet: worship all night": "A night of worship on Friday 4 December from 8:00 PM. Everyone is welcome.",
     "Church building project": "We are raising support to build a permanent home for the church.",
     "Send your prayer requests": "Send a prayer request at any time on WhatsApp.",
@@ -233,7 +242,7 @@ LOCALITY = "Adzen (Adjen-Kotoku), Ga West, Accra"
 TITLES = {  # page title tags, kept under ~60 characters for search results
     "index.html": "Faith Demonstration Ministries International, Accra",
     "about.html": "About FDMI | Vision, Mission and Goals",
-    "leaders.html": "Leaders | Apostle Victor Annan | FDMI Accra",
+    "leaders.html": "Leaders | Bishop Victor Annan | FDMI Accra",
     "ministries.html": "Ministries | Music, Prayer, Missions and More | FDMI",
     "sermons.html": "Sermons | Divine Service and Study His Word | FDMI",
     "events.html": "At His Feet All-Night Worship, 4 Dec 2026 | FDMI",
@@ -254,7 +263,7 @@ def church_ld():
         "@id": f"{SITE}/#church",
         "name": NAME,
         "alternateName": SHORT,
-        "description": "A prophetic and apostolic church in Adzen (Adjen-Kotoku), Ga West, Accra, Ghana, led by Apostle Victor Annan.",
+        "description": "A prophetic and apostolic church in Adzen (Adjen-Kotoku), Ga West, Accra, Ghana, led by Bishop Victor Annan.",
         "url": f"{SITE}/",
         "logo": f"{SITE}/assets/fdmi-crest.jpg",
         "image": [f"{SITE}/assets/photos/worship-team.jpg", f"{SITE}/assets/photos/church-family.jpg"],
@@ -272,7 +281,7 @@ def church_ld():
              "opens": o, "closes": c, "description": m}
             for d, m, o, c in [(0, "Divine Service", "08:30", "11:00"), (2, "Study His Word", "18:00", "20:30"),
                                (3, "Grace Hour", "09:00", "12:00"), (5, "Liberation and Prophetic Hour", "18:30", "21:00")]],
-        "member": [{"@type": "Person", "name": "Apostle Victor Annan", "jobTitle": "Head of the ministry"},
+        "member": [{"@type": "Person", "name": "Bishop Victor Annan", "jobTitle": "Head of the ministry"},
                    {"@type": "Person", "name": "Rev. Mrs Natalie Annan", "jobTitle": "Minister"}],
         "sameAs": ["https://www.instagram.com/apostlevictorannan", "https://www.tiktok.com/@apostlevictorannan", GPS_URL],
         "slogan": "To raise an indigenous and self-supporting church, and to demonstrate the love of God in our generation.",
@@ -402,7 +411,7 @@ def event_feature(mode="full"):
 
 
 def announcement(a, compact=False):
-    date, title, body, link = a
+    date, title, body, link = a[:4]
     more = f'<a class="btn btn-line btn-sm" href="{link[0]}">{link[1]}</a>' if link else ""
     if compact:
         return f'''          <li class="notice">
@@ -466,11 +475,11 @@ EXPLORE = [("about.html", "About us", "about"), ("leaders.html", "Leaders", "lea
 home_rows = "\n".join(f'''        <tr data-day="{n}"><th scope="row">{d}</th><td>{m}</td><td class="t-time">{t}</td></tr>''' for n, d, m, t in SERVICES)
 
 pages["index.html"] = page("index.html", "Home",
-    "A prophetic and apostolic church in Adjen-Kotoku (Adzen), Accra, led by Apostle Victor Annan. Sunday Divine Service at 8:30 AM. Everyone is welcome.",
+    "A prophetic and apostolic church in Adjen-Kotoku (Adzen), Accra, led by Bishop Victor Annan. Sunday Divine Service at 8:30 AM. Everyone is welcome.",
     f'''<section class="hero" aria-label="Welcome">
   <div class="hero-slides" aria-label="Photos from FDMI">
     <img class="hero-slide is-active" src="assets/photos/worship-team.jpg" alt="The worship team leading praise in front of the gold F D M I letters" style="object-position:50% 40%" fetchpriority="high">
-    <img class="hero-slide" src="assets/photos/consecration.jpg" alt="Apostle Victor Annan ministering at a consecration service" style="object-position:50% 22%">
+    <img class="hero-slide" src="assets/photos/consecration.jpg" alt="Bishop Victor Annan ministering at a consecration service" style="object-position:50% 22%">
     <img class="hero-slide" src="assets/photos/church-family.jpg" alt="The FDMI church family together" style="object-position:50% 35%">
     <img class="hero-slide" src="assets/photos/white-service-2.jpg" alt="The congregation in prayer under the F D M I letters" style="object-position:40% 50%">
     <img class="hero-slide" src="assets/photos/clergy-vestments.jpg" alt="FDMI ministers in their robes" style="object-position:50% 20%">
@@ -482,7 +491,7 @@ pages["index.html"] = page("index.html", "Home",
     <p class="kicker kicker-light">You are welcome</p>
     <h1>Faith Demonstration<br><span>Ministries International</span></h1>
     <p class="hero-sub">A prophetic and apostolic church &middot; Adjen-Kotoku, Accra</p>
-    <p class="hero-copy">Led by Apostle Victor Annan. Our Divine Service is every Sunday from 8:30 AM. Come and worship with us. Everybody is welcome.</p>
+    <p class="hero-copy">Led by Bishop Victor Annan. Our Divine Service is every Sunday from 8:30 AM. Come and worship with us. Everybody is welcome.</p>
     <div class="hero-actions">
       <a class="btn btn-gold btn-lg" href="visit.html">Plan your visit</a>
       <a class="btn btn-ghost btn-lg" href="#times">Service times</a>
@@ -506,8 +515,8 @@ pages["index.html"] = page("index.html", "Home",
       <a href="leaders.html" class="leader-card-img" tabindex="-1" aria-hidden="true"><img src="assets/photos/consecration.jpg" alt="" loading="lazy"></a>
       <div class="card-body">
         <p class="kicker kicker-left">Our leadership</p>
-        <h2>Apostle Victor Annan</h2>
-        <p>Apostle Victor Annan leads the ministry with a deep prophetic and apostolic grace. Rev. Mrs Natalie Annan ministers alongside him, with a team of elders and officers serving the church family.</p>
+        <h2>Bishop Victor Annan</h2>
+        <p>Bishop Victor Annan leads the ministry with a deep prophetic and apostolic grace. Rev. Mrs Natalie Annan ministers alongside him, with a team of elders and officers serving the church family.</p>
         <ul class="faces" aria-hidden="true">
           <li><img src="assets/victor-annan.jpg" alt="" loading="lazy"></li>
           <li><img src="assets/natalie-annan.jpg" alt="" loading="lazy"></li>
@@ -667,7 +676,7 @@ PRAYER_CTA = cta("Need prayer?", "Send your prayer request on WhatsApp at any ti
 # ---------------------------------------------------------------- About
 pages["about.html"] = page("about.html", "About the church",
     "Our vision is to raise an indigenous and self-supporting church and to demonstrate the love of God in our generation. Read FDMI's mission, focus and goals.",
-    f'''{page_hero("assets/photos/church-family.jpg", "50% 30%", "About the church", "A family of faith in Adjen-Kotoku", "A prophetic and apostolic church in Accra, Ghana, led by Apostle Victor Annan.")}
+    f'''{page_hero("assets/photos/church-family.jpg", "50% 30%", "About the church", "A family of faith in Adjen-Kotoku", "A prophetic and apostolic church in Accra, Ghana, led by Bishop Victor Annan.")}
 
 <section class="h-sec">
   <div class="narrow">
@@ -761,14 +770,47 @@ members = "\n".join(f'''      <figure class="card member-card">
       </figure>''' for img, role, name in TEAM)
 
 pages["leaders.html"] = page("leaders.html", "Leaders",
-    "Meet the leadership of Faith Demonstration Ministries International: Apostle Victor Annan, Rev. Mrs Natalie Annan and the ministry team.",
+    "Bishop Victor Annan, Head Pastor of FDMI since 2021 with over 28 years in ministry, Rev. Mrs Natalie Annan and the ministry team.",
     f'''{page_hero("assets/photos/consecration.jpg", "50% 25%", "Our leadership", "Shepherds of the house", "The men and women God has given to lead and care for the FDMI family.")}
 
 <section class="h-sec">
   <div class="narrow">
     {head_c("Leadership", "Our pastors")}
-    {profile("assets/victor-annan.jpg", "50% 8%", "Head of the ministry", "Apostle Victor Annan", "A minister of the Gospel of our Lord Jesus Christ, Apostle Annan leads the ministry with a deep prophetic and apostolic grace, and a heart to see faith demonstrated in everyday lives.")}
-    {profile("assets/natalie-annan.jpg", "50% 12%", "Ministers alongside the Apostle", "Rev. Mrs Natalie Annan", "Rev. Mrs Annan serves alongside the Apostle, caring for the church family and ministering in worship and the Word.", flip=True)}
+    {profile("assets/victor-annan.jpg", "50% 8%", "Head Pastor", "Bishop Victor Annan", "Bishop Victor Annan is the Head Pastor of Faith Demonstration Ministries International. Called into ministry in 1998, he brings over 28 years of pastoral experience to the pulpit.")}
+    {profile("assets/natalie-annan.jpg", "50% 12%", "Church Administrator and Women's Ministry Director", "Rev. Mrs Natalie Annan", "Rev. Mrs Natalie Annan is married to Bishop Victor Annan and serves alongside him in ministry as the Church Administrator and Director of the Women Ministry.", flip=True)}
+  </div>
+</section>
+
+<section class="h-sec h-tint" id="bishop">
+  <div class="narrow">
+    {head_c("About the Bishop", "Bishop Victor Annan")}
+    <article class="card bio-card">
+      <div class="card-body prose-body">
+        <p class="lead-p">Bishop Victor Annan serves as the Head Pastor of Faith Demonstration Ministries International, a growing congregation in the Greater Accra Region committed to authentic worship, biblical teaching and community transformation.</p>
+        <p>Called into ministry in 1998, Bishop Annan brings over 28 years of pastoral experience to the pulpit. He holds an Advanced Certificate in Ministry from Africa Multi-Nation for Christ College. Before assuming leadership at Faith Demonstration in 2021, he served in other churches, where he impacted the Kingdom with his gifts and talents.</p>
+        <p>He is the principal of Faith Rhema College, where he trains ministers and develops others for the work of missions across the world. His passion for ministry has taken him to Sierra Leone to establish a branch of the church, and to many other African countries.</p>
+        <p>His teaching is known for being practical, scripturally grounded, and deeply pastoral and prophetic, connecting timeless truth to everyday life. Whether preaching on a Sunday morning, leading a midweek Bible study or sitting across from someone in a counselling session, Bishop Annan is passionate about helping people grow in their relationship with Jesus Christ.</p>
+        <p>Bishop Victor Annan is married to Rev. Mrs Natalie Annan. Together they are blessed with a beautiful family. In his free time, he enjoys reading, listening to music and training other pastors.</p>
+      </div>
+      <dl class="bio-facts">
+        <div><dt>Called into ministry</dt><dd>1998</dd></div>
+        <div><dt>Pastoral experience</dt><dd>28+ years</dd></div>
+        <div><dt>Leading FDMI since</dt><dd>2021</dd></div>
+        <div><dt>Principal</dt><dd>Faith Rhema College</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="h-sec">
+  <div class="narrow">
+    {head_c("Ministry focus", "Bishop Annan leads with a clear vision")}
+    <div class="expect-grid">
+      <article class="card text-card"><h3>Biblical teaching</h3><p>Equipping the congregation with sound doctrine and the practical application of Scripture.</p></article>
+      <article class="card text-card"><h3>Pastoral care</h3><p>Walking with individuals and families through seasons of joy, grief and growth.</p></article>
+      <article class="card text-card"><h3>Leadership development</h3><p>Raising up the next generation of ministry leaders within the church and beyond.</p></article>
+      <article class="card text-card"><h3>Community outreach</h3><p>Serving through the ministries of the church to impact his generation.</p></article>
+    </div>
   </div>
 </section>
 
@@ -795,7 +837,7 @@ pages["leaders.html"] = page("leaders.html", "Leaders",
   </div>
 </section>
 
-{cta("Speak with a leader", "To arrange a meeting, counselling or prayer with one of our pastors, call or send us a message.", WA, "Message us on WhatsApp", f"tel:{PHONES[0][1]}", f"Call {PHONES[0][0]}")}''')
+{cta("Connect with Bishop Victor Annan", f"Join him at Sunday Divine Service, 8:30 to 11:00 AM. The church office is open {OFFICE_HOURS[0].lower() + OFFICE_HOURS[1:]}.", WA, "Message us on WhatsApp", f"tel:{PHONES[0][1]}", f"Call {PHONES[0][0]}")}''')
 
 # ---------------------------------------------------------------- Ministries
 min_cards = "\n".join(f'''      <article class="card ministry-card" id="{mid}">
@@ -855,6 +897,40 @@ pages["sermons.html"] = page("sermons.html", "Sermons",
 
 <section class="h-sec h-tint">
   <div class="narrow">
+    {head_c("Teaching series", "Faith Tabernacle", "Messages from Bishop Victor Annan")}
+    <article class="card split-card series-card">
+      <a class="split-card-img" href="assets/flyers/faith-tabernacle-series.jpg" data-lightbox><img src="assets/flyers/faith-tabernacle-series.jpg" alt="Faith Tabernacle series with Bishop Victor Annan: Faith, Hope, Love, Are you ready?, Testimonies" loading="lazy"></a>
+      <div class="card-body">
+        <p class="kicker kicker-left">In this series</p>
+        <ol class="num-list">
+          <li>Faith</li>
+          <li>Hope</li>
+          <li>Love</li>
+          <li>Are you ready?</li>
+          <li>Testimonies</li>
+        </ol>
+        <a class="btn btn-dark" href="{SOCIAL[1][1]}">Watch on Facebook</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="h-sec">
+  <div class="narrow">
+    <article class="card split-card series-card">
+      <a class="split-card-img" href="assets/flyers/month-of-faithfulness.jpg" data-lightbox><img src="assets/flyers/month-of-faithfulness.jpg" alt="Our month of Faithfulness, December 2026, Bishop Victor Annan" loading="lazy"></a>
+      <div class="card-body">
+        <p class="kicker kicker-left">December 2026</p>
+        <h2>Our month of Faithfulness</h2>
+        <p>This month's messages call us to trust God's faithfulness and to stay faithful to Him.</p>
+        <a class="btn btn-outline" href="announcements.html#our-month-of-faithfulness">Read the announcement</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="h-sec h-tint">
+  <div class="narrow">
     {head_c("Online", "Watch and listen", "Recorded messages are shared on our pages after services.")}
     <div class="platform-grid">
 {platform_cards}
@@ -868,13 +944,14 @@ pages["sermons.html"] = page("sermons.html", "Sermons",
     {times_card([s for s in SERVICES if s[0] in (0, 2)])}
     <div class="h-actions"><a class="btn btn-dark" href="visit.html">Plan your visit</a></div>
   </div>
-</section>''')
+</section>
+{LIGHTBOX}''')
 
 # ---------------------------------------------------------------- Events
 e = EVENT
 ministers = "".join(f"<li>{n.strip()}</li>" for n in e["with"].replace(" and ", ", ").split(","))
 pages["events.html"] = page("events.html", "Events",
-    "At His Feet: worship all night on Friday 4 December 2026 from 8:00 PM at FDMI, Adjen-Kotoku, Accra. Plus our weekly meetings.",
+    "At His Feet worship all night on 4 December, and What Says Thou crossover nights on 29 to 31 December 2026 at FDMI, Adjen-Kotoku, Accra.",
     f'''{page_hero("assets/photos/night-prayer.jpg", "50% 35%", "Events", "What's coming up", "Special services, all-night worship and the weekly meetings of the church.")}
 
 <section class="h-sec">
@@ -913,8 +990,52 @@ pages["events.html"] = page("events.html", "Events",
 
 <section class="h-sec h-tint">
   <div class="narrow">
+    {head_c("Also coming up", "What Says Thou", "Twenty Twenty-Seven")}
+    <article class="card event-page-card" id="what-says-thou">
+      <a class="event-poster" href="assets/flyers/what-says-thou.jpg" data-lightbox>
+        <img src="assets/flyers/what-says-thou.jpg" alt="What Says Thou flyer: 29th to 31st December 2026, 6:30 each night, with Bishop Victor Annan" loading="lazy">
+        <span class="poster-hint">View full flyer</span>
+      </a>
+      <div class="card-body">
+        <p class="kicker kicker-left">Crossover nights</p>
+        <h3 class="event-h">Three nights to close the year</h3>
+        <p class="muted">Hear what God says about 2027, with Bishop Victor Annan.</p>
+        <dl class="facts event-facts">
+          <div><dt>Dates</dt><dd>Monday 29 to Wednesday 31 December 2026</dd></div>
+          <div><dt>Time</dt><dd>6:30 PM each night</dd></div>
+          <div><dt>Venue</dt><dd>{EVENT["place"]}</dd></div>
+          <div><dt>Info</dt><dd>{phones_html()}</dd></div>
+        </dl>
+        <a class="btn btn-dark btn-block" href="{DIRECTIONS}">Get directions</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="h-sec">
+  <div class="narrow">
     {head_c("Every week", "Our regular meetings", "All meetings hold at the church premises, last stop Adjen-Kotoku, Accra.")}
     {times_card()}
+    <a class="card flyer-strip" href="assets/flyers/sunday-divine-service.jpg" data-lightbox>
+      <img src="assets/flyers/sunday-divine-service.jpg" alt="Join the Sunday Divine Service with Bishop Victor Annan, 8:30 AM to 11:00 AM" loading="lazy">
+      <span><strong>Join the Sunday Divine Service</strong>Every Sunday, 8:30 to 11:00 AM, with Bishop Victor Annan</span>
+    </a>
+  </div>
+</section>
+
+<section class="h-sec h-tint">
+  <div class="narrow">
+    {head_c("Recent programmes", "What God has been doing")}
+    <div class="past-grid">
+      <a class="card past-card" href="assets/flyers/70-days-fasting.jpg" data-lightbox>
+        <img src="assets/flyers/70-days-fasting.jpg" alt="70 Days Fasting and Prayer flyer: P.U.S.H, Pray Until Something Happens" loading="lazy">
+        <div class="card-body"><p class="past-date">12 Oct to 20 Nov 2026</p><h3>70 Days Fasting and Prayer</h3><p>Theme: P.U.S.H, Pray Until Something Happens. 6:30 PM each night, with Prophetic War Nights on Fridays.</p></div>
+      </a>
+      <a class="card past-card" href="announcements.html#project-film">
+        <img src="assets/video/church-project.jpg" alt="The FDMI Solution Center building design" loading="lazy">
+        <div class="card-body"><p class="past-date">25 Oct 2026</p><h3>Ground breaking and project launch</h3><p>The launch of our new church building, the FDMI Solution Center. Watch the project film.</p></div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -931,17 +1052,38 @@ pages["events.html"] = page("events.html", "Events",
 </section>
 
 {cta("Bring someone with you", "Share this event with family and friends, or ask us about upcoming programmes.", wa("Hello, I would like to know about upcoming programmes at FDMI."), "Ask on WhatsApp")}
-{LIGHTBOX}''', extra_ld=[event_ld()])
+{LIGHTBOX}''', extra_ld=[event_ld(), {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
 
 # ---------------------------------------------------------------- Announcements
-ann_cards = "\n".join(f'''    <article class="card ann-card" id="{slug(t)}">
+def ann_card(d, t, b, l, flyer):
+    more = f'<a class="btn btn-outline" href="{l[0]}">{l[1]}</a>' if l else ""
+    img = f'''
+      <a class="ann-flyer" href="{flyer}" data-lightbox><img src="{flyer}" alt="{t} flyer" loading="lazy"></a>''' if flyer else ""
+    return f'''    <article class="card ann-card{' has-flyer' if flyer else ''}" id="{slug(t)}">
       <div class="ann-date">{d}</div>
       <div class="card-body">
         <h2>{t}</h2>
         <p>{b}</p>
-        {f'<a class="btn btn-outline" href="{l[0]}">{l[1]}</a>' if l else ""}
+        {more}
+      </div>{img}
+    </article>'''
+
+
+ann_cards = "\n".join(ann_card(*a) for a in ANNOUNCEMENTS)
+
+PROJECT_FILM = '''<article class="card project-card" id="project-film">
+      <div class="card-body">
+        <p class="kicker kicker-left">Church building project</p>
+        <h2>Rising for His glory</h2>
+        <p>Our new church home, the FDMI Solution Center. The ground breaking and project launch took place on Sunday 25 October 2026 at the church premises.</p>
       </div>
-    </article>''' for d, t, b, l in ANNOUNCEMENTS)
+      <div class="video-frame">
+        <video controls preload="none" playsinline poster="assets/video/church-project.jpg">
+          <source src="assets/video/church-project.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>'''
+
 
 pages["announcements.html"] = page("announcements.html", "Announcements",
     "News and announcements from Faith Demonstration Ministries International, Adjen-Kotoku, Accra.",
@@ -953,7 +1095,15 @@ pages["announcements.html"] = page("announcements.html", "Announcements",
   </div>
 </section>
 
-{PRAYER_CTA}''')
+<section class="h-sec">
+  <div class="narrow">
+    {PROJECT_FILM}
+    <div class="h-actions"><a class="btn btn-dark" href="tel:{PHONES[0][1]}">Call to give towards the building</a></div>
+  </div>
+</section>
+
+{PRAYER_CTA}
+{LIGHTBOX}''')
 
 # ---------------------------------------------------------------- Visit
 expect = [("A warm welcome", "You'll be greeted at the door and helped to a seat."),
@@ -985,6 +1135,7 @@ pages["visit.html"] = page("visit.html", "Plan a visit",
           <div><dt>Landmark</dt><dd>Next to Pick N Nikki School</dd></div>
           <div><dt>Phone</dt><dd>{phones_html()}</dd></div>
           <div><dt>WhatsApp</dt><dd><a href="{WA}">059 660 9093</a></dd></div>
+          <div><dt>Office hours</dt><dd>{OFFICE_HOURS}</dd></div>
         </dl>
         <a class="btn btn-dark btn-block" href="{DIRECTIONS}">Get directions on Google Maps</a>
         <a class="btn btn-outline btn-block" href="{WA}">Message us on WhatsApp</a>
@@ -1019,6 +1170,12 @@ pages["gallery.html"] = page("gallery.html", "Gallery",
 
 <section class="h-sec h-tint">
   <div class="narrow">
+    {head_c("Video", "Church building project", "The FDMI Solution Center: rising for His glory.")}
+    <div class="card video-card" style="margin-bottom:2rem">
+      <video controls preload="none" playsinline poster="assets/video/church-project.jpg">
+        <source src="assets/video/church-project.mp4" type="video/mp4">
+      </video>
+    </div>
     {head_c("Video", "Children's celebration", "Our children dancing for joy at a church celebration.")}
     <div class="card video-card">
       <video controls preload="none" playsinline poster="assets/video/children-celebration.jpg">
@@ -1055,11 +1212,11 @@ urls = "\n".join(
 svc = "\n".join(f"- {d}: {m}, {t}" for _, d, m, t in SERVICES)
 (out / "llms.txt").write_text(f"""# {NAME} ({SHORT})
 
-> A prophetic and apostolic church in Adzen (Adjen-Kotoku), Ga West, Greater Accra, Ghana, led by Apostle Victor Annan.
+> A prophetic and apostolic church in Adzen (Adjen-Kotoku), Ga West, Greater Accra, Ghana, led by Bishop Victor Annan.
 
 ## Key facts
 - Name: {NAME} ({SHORT})
-- Leader: Apostle Victor Annan (also styled Bishop Victor Annan); Rev. Mrs Natalie Annan ministers alongside him
+- Leader: Bishop Victor Annan (also known as Apostle Victor Annan on social media); Rev. Mrs Natalie Annan ministers alongside him
 - Address: Last stop, Adjen-Kotoku, next to Pick N Nikki School, Adzen, Ga West, Greater Accra, Ghana
 - GhanaPostGPS digital address: {GPS}
 - Coordinates: {LAT}, {LNG}
@@ -1085,8 +1242,18 @@ The sub-communities around the church, the youth and the children, training them
 2. To help the less privileged.
 3. To help the aged.
 
-## Upcoming event
+## Upcoming events
 - At His Feet, worship all night: Friday 4 December 2026 from 8:00 PM at the church premises.
+- What Says Thou (Twenty Twenty-Seven): 29 to 31 December 2026, 6:30 PM each night, at the church premises.
+- December 2026 is the church's month of Faithfulness.
+
+## Church office
+- Open Wednesdays and Fridays, 10:00 AM to 4:00 PM
+
+## About Bishop Victor Annan
+- Head Pastor of FDMI since 2021; called into ministry in 1998 (over 28 years of pastoral experience)
+- Advanced Certificate in Ministry, Africa Multi-Nation for Christ College; principal of Faith Rhema College
+- Married to Rev. Mrs Natalie Annan, Church Administrator and Women's Ministry Director
 
 ## Pages
 {chr(10).join(f"- [{CRUMB.get(n, 'Home')}]({SITE}/{'' if n == 'index.html' else n})" for n in pages)}
@@ -1097,7 +1264,7 @@ import json
 OG_CARDS = {
     "index": ("Faith Demonstration Ministries International", "A prophetic and apostolic church in Adjen-Kotoku, Accra", "photos/worship-team.jpg", "50% 40%"),
     "about": ("About the church", "To raise an indigenous and self-supporting church, and to demonstrate the love of God in our generation", "photos/church-family.jpg", "50% 35%"),
-    "leaders": ("Leaders", "Apostle Victor Annan, Rev. Mrs Natalie Annan and the ministry team", "photos/consecration.jpg", "50% 25%"),
+    "leaders": ("Leaders", "Bishop Victor Annan, Rev. Mrs Natalie Annan and the ministry team", "photos/consecration.jpg", "50% 25%"),
     "ministries": ("Ministries", "Music, prayer, missions, women, men, hospitality, protocol and ushering", "photos/worship-team.jpg", "50% 45%"),
     "sermons": ("Sermons", "Divine Service on Sundays and Study His Word on Tuesdays", "photos/hands-raised.jpg", "50% 40%"),
     "events": ("At His Feet: worship all night", "Friday 4 December 2026, from 8:00 PM", "at-his-feet-flyer.jpg", "50% 22%"),
