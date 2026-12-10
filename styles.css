@@ -883,3 +883,26 @@ h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
   .crossover-flyer { max-width: 380px; margin: 0 auto; }
   .crossover-actions .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Faith Rhema College ---------- */
+.rhema { padding-block: clamp(2.75rem, 5.5vw, 4.25rem); background: linear-gradient(180deg, #f8efe9 0%, #fff 100%); border-bottom: 1px solid var(--line); scroll-margin-top: var(--header-h); }
+.rhema-card { display: grid; grid-template-columns: 5fr 6fr; border-top: 3px solid var(--wine); }
+.rhema-flyer { display: block; background: var(--wine); padding: 1rem; }
+.rhema-flyer img { width: 100%; height: auto; box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .7); }
+.rhema-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.rhema-badges span { background: var(--wine); color: #fff; font-size: .78rem; font-weight: 600; padding: .3rem .6rem; }
+.rhema-badges span:first-child { background: var(--gold); color: var(--ink); }
+.rhema-card h3 { font-weight: 600; font-size: 1.2rem; margin-bottom: .6rem; }
+.rhema-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1rem; margin-bottom: 1.1rem; font-size: .92rem; }
+.rhema-list li { position: relative; padding-left: .95rem; }
+.rhema-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--gold); }
+.rhema-facts { margin-bottom: 1.4rem; }
+.rhema-facts div { grid-template-columns: 7.5rem 1fr; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.rhema-facts dt { color: var(--ink); font-weight: 600; }
+.rhema-verse { margin-top: 1rem; text-align: center; font: italic 400 .95rem var(--serif); color: var(--wine); }
+@media (max-width: 760px) {
+  .rhema-card { grid-template-columns: 1fr; }
+  .rhema-flyer img { max-width: 380px; margin: 0 auto; }
+  .rhema-list { grid-template-columns: 1fr; }
+  .rhema-facts div { grid-template-columns: 1fr; gap: 0; }
+}

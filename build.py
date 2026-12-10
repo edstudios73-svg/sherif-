@@ -163,6 +163,9 @@ ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None, flyer
     ("29 to 31 Dec 2026", "What Says Thou: Twenty Twenty-Seven",
      "Three nights with Bishop Victor Annan to close the year and hear what God says about 2027. Monday 29 to Wednesday 31 December, 6:30 PM each night, at the church premises.",
      ("events.html#what-says-thou", "Event details"), "assets/flyers/what-says-thou.jpg"),
+    ("Jan 2027", "Faith Rhema College: free 3-month Bible course",
+     "Faith Rhema College, in collaboration with Fivestar Ministerial World Alliance, USA, presents a free 3-month Bible course. January 2027 admissions are open. Classes hold on Saturdays and Sundays. Requirements: basic school certificate or higher, Ghana Card and 1 passport picture. To register, call the principal, Apostle Kofi Nkunim Annan, on <a href=\"tel:+233244083914\">024 408 3914</a>.",
+     ("events.html#faith-rhema-college", "Programmes and how to enrol"), "assets/flyers/faith-rhema-college.jpg"),
     ("31 Dec 2026", "31st Crossover Night",
      "Cross over into 2027 with us on Thursday 31 December from 6:30 PM at the church premises. Theme: What Says Thou 2027. With Bishop Victor Annan.",
      ("events.html#crossover-night", "Event details"), "assets/flyers/crossover-night.jpg"),
@@ -178,6 +181,7 @@ ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None, flyer
 ]
 
 SUMMARIES = {  # short versions of announcements for the home page
+    "Faith Rhema College: free 3-month Bible course": "January 2027 admissions open. Classes on Saturdays and Sundays. Free.",
     "31st Crossover Night": "Cross over into 2027 with us on 31 December from 6:30 PM.",
     "Our month of Faithfulness": "December is our month of Faithfulness. Join us at every service.",
     "What Says Thou: Twenty Twenty-Seven": "Three nights to close the year, 29 to 31 December, 6:30 PM each night.",
@@ -382,6 +386,46 @@ def page(file, title, desc, body, og=None, preload=None, extra_ld=None):
 
 
 
+RHEMA_PHONE = ("024 408 3914", "+233244083914")
+RHEMA_PROGRAMS = ["School of Ministry", "Pneumatology", "Eschatology", "World Religions and Cults",
+                  "New and Old Testament Survey", "Book of Acts", "Book of Romans", "Christian Leadership and Missions"]
+
+
+def rhema_section():
+    progs = "".join(f"<li>{x}</li>" for x in RHEMA_PROGRAMS)
+    return f'''<section class="rhema" id="faith-rhema-college">
+  <div class="narrow">
+    <header class="head-c">
+      <p class="kicker">January 2027 admissions open</p>
+      <h2>Faith Rhema College</h2>
+      <p class="head-sub">A free 3-month Bible course, in collaboration with Fivestar Ministerial World Alliance, USA. Equipping you to fulfil your divine calling.</p>
+    </header>
+    <article class="card rhema-card">
+      <a class="rhema-flyer" href="assets/flyers/faith-rhema-college.jpg" data-lightbox>
+        <img src="assets/flyers/faith-rhema-college.jpg" alt="Faith Rhema College flyer: 3-month free Bible course, January 2027 admissions open" loading="lazy">
+      </a>
+      <div class="card-body">
+        <div class="rhema-badges">
+          <span>Free</span><span>3 months</span><span>Saturdays and Sundays</span>
+        </div>
+        <h3>Programmes offered</h3>
+        <ul class="rhema-list">{progs}</ul>
+        <dl class="facts rhema-facts">
+          <div><dt>Admissions</dt><dd>January 2027 intake now open</dd></div>
+          <div><dt>Classes</dt><dd>Saturdays and Sundays</dd></div>
+          <div><dt>Requirements</dt><dd>Basic school certificate or higher, Ghana Card, 1 passport picture</dd></div>
+          <div><dt>Principal</dt><dd>Apostle Kofi Nkunim Annan</dd></div>
+          <div><dt>Venue</dt><dd>{GPS}, Adjen-Kotoku, near Pick N Nikki School</dd></div>
+        </dl>
+        <a class="btn btn-dark btn-block" href="tel:{RHEMA_PHONE[1]}">Register: call {RHEMA_PHONE[0]}</a>
+        <a class="btn btn-outline btn-block" href="https://wa.me/{RHEMA_PHONE[1][1:]}?text={quote("Hello, I would like to enrol in the Faith Rhema College free Bible course.")}">Enquire on WhatsApp</a>
+        <p class="rhema-verse">Training champions for Christ &middot; 2 Timothy 2:15</p>
+      </div>
+    </article>
+  </div>
+</section>'''
+
+
 def crossover_section(tint=False):
     return f'''<section class="crossover" id="crossover-night" data-start="2026-12-31T18:30:00Z" data-end="2027-01-01T01:00:00Z" data-uid="crossover-night-2026" data-title="31st Crossover Night: What Says Thou 2027">
   <div class="narrow crossover-grid">
@@ -574,6 +618,8 @@ pages["index.html"] = page("index.html", "Home",
 </section>
 
 {crossover_section()}
+
+{rhema_section()}
 
 <section class="h-sec h-tint" id="times">
   <div class="narrow">
@@ -988,7 +1034,7 @@ pages["sermons.html"] = page("sermons.html", "Sermons",
 e = EVENT
 ministers = "".join(f"<li>{n.strip()}</li>" for n in e["with"].replace(" and ", ", ").split(","))
 pages["events.html"] = page("events.html", "Events",
-    "At His Feet worship all night on 4 December, and What Says Thou crossover nights on 29 to 31 December 2026 at FDMI, Adjen-Kotoku, Accra.",
+    "Crossover Night on 31 December, What Says Thou nights and the free Faith Rhema College Bible course (January 2027 admissions) at FDMI, Adjen-Kotoku, Accra.",
     f'''{page_hero("assets/photos/night-prayer.jpg", "50% 35%", "Events", "What's coming up", "Special services, all-night worship and the weekly meetings of the church.")}
 
 <section class="h-sec">
@@ -1026,6 +1072,8 @@ pages["events.html"] = page("events.html", "Events",
 </section>
 
 {crossover_section()}
+
+{rhema_section()}
 
 <section class="h-sec">
   <div class="narrow">
@@ -1091,7 +1139,7 @@ pages["events.html"] = page("events.html", "Events",
 </section>
 
 {cta("Bring someone with you", "Share this event with family and friends, or ask us about upcoming programmes.", wa("Hello, I would like to know about upcoming programmes at FDMI."), "Ask on WhatsApp")}
-{LIGHTBOX}''', extra_ld=[event_ld(), {"@type": "Event", "@id": f"{SITE}/events.html#crossover-night", "name": "31st Crossover Night: What Says Thou 2027", "description": "The crossover service into 2027 with Bishop Victor Annan. Theme: What Says Thou 2027.", "startDate": "2026-12-31T18:30:00+00:00", "endDate": "2027-01-01T01:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/crossover-night.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}, {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
+{LIGHTBOX}''', extra_ld=[event_ld(), {"@type": "Course", "@id": f"{SITE}/events.html#faith-rhema-college", "name": "Faith Rhema College: 3-Month Free Bible Course", "description": "Free Bible course in collaboration with Fivestar Ministerial World Alliance, USA: " + ", ".join(RHEMA_PROGRAMS) + ". Classes on Saturdays and Sundays. January 2027 admissions open.", "provider": {"@type": "EducationalOrganization", "name": "Faith Rhema College", "sameAs": f"{SITE}/events.html#faith-rhema-college"}, "image": [f"{SITE}/assets/flyers/faith-rhema-college.jpg"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "GHS", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Onsite", "startDate": "2027-01", "courseSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Saturday", "https://schema.org/Sunday"], "repeatFrequency": "P1W"}, "location": {"@id": f"{SITE}/#church"}}}, {"@type": "Event", "@id": f"{SITE}/events.html#crossover-night", "name": "31st Crossover Night: What Says Thou 2027", "description": "The crossover service into 2027 with Bishop Victor Annan. Theme: What Says Thou 2027.", "startDate": "2026-12-31T18:30:00+00:00", "endDate": "2027-01-01T01:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/crossover-night.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}, {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
 
 # ---------------------------------------------------------------- Announcements
 def ann_card(d, t, b, l, flyer):
@@ -1285,6 +1333,7 @@ The sub-communities around the church, the youth and the children, training them
 - At His Feet, worship all night: Friday 4 December 2026 from 8:00 PM at the church premises.
 - What Says Thou (Twenty Twenty-Seven): 29 to 31 December 2026, 6:30 PM each night, at the church premises.
 - 31st Crossover Night (Honey Night), theme What Says Thou 2027: Thursday 31 December 2026 from 6:30 PM.
+- Faith Rhema College free 3-month Bible course (with Fivestar Ministerial World Alliance, USA): January 2027 admissions open; classes Saturdays and Sundays; principal Apostle Kofi Nkunim Annan, 024 408 3914.
 - December 2026 is the church's month of Faithfulness.
 
 ## Church office
