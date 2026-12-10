@@ -157,9 +157,6 @@ ANNOUNCEMENTS = [  # (date label, title, body html, (link, label) or None, flyer
     ("December 2026", "Our month of Faithfulness",
      "December is our month of Faithfulness. Join us at every service this month as we thank God for His faithfulness and stay faithful to Him.",
      ("visit.html#times", "Service times"), "assets/flyers/month-of-faithfulness.jpg"),
-    ("4 Dec 2026", "At His Feet: worship all night",
-     "Join us on Friday 4 December from 8:00 PM for a night of worship with Bishop Victor Annan, Rev. Mrs Natalie Annan, Rose Adjei, Anita Binney and other ministers. Everyone is welcome.",
-     ("events.html#at-his-feet", "Event details"), "assets/at-his-feet-flyer.jpg"),
     ("29 to 31 Dec 2026", "What Says Thou: Twenty Twenty-Seven",
      "Three nights with Bishop Victor Annan to close the year and hear what God says about 2027. Monday 29 to Wednesday 31 December, 6:30 PM each night, at the church premises.",
      ("events.html#what-says-thou", "Event details"), "assets/flyers/what-says-thou.jpg"),
@@ -185,14 +182,13 @@ SUMMARIES = {  # short versions of announcements for the home page
     "31st Crossover Night": "Cross over into 2027 with us on 31 December from 6:30 PM.",
     "Our month of Faithfulness": "December is our month of Faithfulness. Join us at every service.",
     "What Says Thou: Twenty Twenty-Seven": "Three nights to close the year, 29 to 31 December, 6:30 PM each night.",
-    "At His Feet: worship all night": "A night of worship on Friday 4 December from 8:00 PM. Everyone is welcome.",
     "Church building project": "We are raising support to build a permanent home for the church.",
     "Send your prayer requests": "Send a prayer request at any time on WhatsApp.",
 }
 
 MINISTRIES = [  # (id, name, photo, object-position, text, WhatsApp message)
     ("music", "Music Ministry", "assets/photos/worship-team.jpg", "50% 45%",
-     "The music ministry leads the house in praise and worship at every service, and through the night at all-night services like At His Feet.",
+     "The music ministry leads the house in praise and worship at every service, and through the night at special services like the Crossover Night.",
      "Hello, I would like to join the Music Ministry."),
     ("prayer", "Prayer Ministry", "assets/photos/white-service-4.jpg", "50% 50%",
      "The prayer ministry carries the church in prayer, including Grace Hour on Wednesday mornings and the Liberation and Prophetic Hour on Fridays.",
@@ -253,7 +249,7 @@ TITLES = {  # page title tags, kept under ~60 characters for search results
     "leaders.html": "Leaders | Bishop Victor Annan | FDMI Accra",
     "ministries.html": "Ministries | Music, Prayer, Missions and More | FDMI",
     "sermons.html": "Sermons | Divine Service and Study His Word | FDMI",
-    "events.html": "At His Feet All-Night Worship, 4 Dec 2026 | FDMI",
+    "events.html": "Crossover Night 31 Dec 2026 and Upcoming Events | FDMI",
     "announcements.html": "Announcements | FDMI Church, Adjen-Kotoku, Accra",
     "visit.html": "Service Times and Directions | FDMI Church, Accra",
     "gallery.html": "Photos and Video | FDMI Church, Accra",
@@ -648,15 +644,15 @@ pages["index.html"] = page("index.html", "Home",
 
 <section class="h-sec h-tint">
   <div class="narrow">
-    <article class="card event-card" data-start="{EVENT["start"]}" data-end="{EVENT["end"]}">
-      <a class="event-card-img" href="assets/at-his-feet-flyer.jpg" data-lightbox><img src="assets/at-his-feet-flyer.jpg" alt="At His Feet flyer: worship all night, Friday 4th December 2026, 8:00 PM" loading="lazy"></a>
+    <article class="card event-card" data-start="2026-12-29T18:30:00Z" data-end="2026-12-31T22:00:00Z" data-uid="what-says-thou-2026" data-title="What Says Thou: Twenty Twenty-Seven">
+      <a class="event-card-img" href="assets/flyers/what-says-thou.jpg" data-lightbox><img src="assets/flyers/what-says-thou.jpg" alt="What Says Thou flyer: 29th to 31st December 2026, 6:30 each night, with Bishop Victor Annan" loading="lazy"></a>
       <div class="card-body">
-        <p class="kicker kicker-left">Save the date</p>
-        <h2>At His Feet</h2>
-        <p class="event-when"><time datetime="2026-12-04T20:00">{EVENT["date"]}, from 8:00 PM</time> <span data-countdown></span></p>
-        <p>A night of worship at the church premises with Bishop Victor Annan, Rev. Mrs Natalie Annan, Rose Adjei, Anita Binney and other ministers.</p>
+        <p class="kicker kicker-left">Coming up</p>
+        <h2>What Says Thou</h2>
+        <p class="event-when"><time datetime="2026-12-29T18:30">29 to 31 December 2026, 6:30 PM each night</time> <span data-countdown></span></p>
+        <p>Three nights with Bishop Victor Annan to close the year and hear what God says about 2027, ending with the 31st Crossover Night.</p>
         <a class="btn btn-dark btn-block" href="events.html">View all events</a>
-        <a class="btn btn-outline btn-block" data-ics href="#" download="at-his-feet.ics">Add to calendar</a>
+        <a class="btn btn-outline btn-block" data-ics href="#" download="what-says-thou.ics">Add to calendar</a>
       </div>
     </article>
   </div>
@@ -1037,40 +1033,6 @@ pages["events.html"] = page("events.html", "Events",
     "Crossover Night on 31 December, What Says Thou nights and the free Faith Rhema College Bible course (January 2027 admissions) at FDMI, Adjen-Kotoku, Accra.",
     f'''{page_hero("assets/photos/night-prayer.jpg", "50% 35%", "Events", "What's coming up", "Special services, all-night worship and the weekly meetings of the church.")}
 
-<section class="h-sec">
-  <div class="narrow">
-    {head_c("Next special service", "At His Feet", "Worship all night")}
-    <article class="card event-page-card" id="at-his-feet" data-start="{e["start"]}" data-end="{e["end"]}">
-      <a class="event-poster" href="assets/at-his-feet-flyer.jpg" data-lightbox>
-        <img src="assets/at-his-feet-flyer.jpg" alt="At His Feet flyer: worship all night, Friday 4th December 2026, 8:00 PM" loading="lazy">
-        <span class="poster-hint">View full flyer</span>
-      </a>
-      <div class="card-body">
-        <p class="kicker kicker-left">Save the date</p>
-        <div class="count-tiles" data-tiles aria-label="Time until the service">
-          <div><b data-u="d">--</b><span>Days</span></div>
-          <div><b data-u="h">--</b><span>Hours</span></div>
-          <div><b data-u="m">--</b><span>Minutes</span></div>
-        </div>
-        <p class="count-msg" data-countdown></p>
-        <dl class="facts event-facts">
-          <div><dt>Date</dt><dd>{e["date"]}</dd></div>
-          <div><dt>Time</dt><dd>{e["time"]}, all night</dd></div>
-          <div><dt>Venue</dt><dd>{e["place"]}</dd></div>
-          <div><dt>GPS</dt><dd><a href="{GPS_URL}">{GPS}</a></dd></div>
-          <div><dt>Info</dt><dd>{phones_html()}</dd></div>
-        </dl>
-        <a class="btn btn-dark btn-block" data-ics href="#" download="at-his-feet.ics">Add to calendar</a>
-        <a class="btn btn-outline btn-block" href="{DIRECTIONS}">Get directions</a>
-      </div>
-    </article>
-    <div class="card ministers-card">
-      <h3>Ministering on the night</h3>
-      <ul class="chips">{ministers}</ul>
-    </div>
-  </div>
-</section>
-
 {crossover_section()}
 
 {rhema_section()}
@@ -1139,7 +1101,7 @@ pages["events.html"] = page("events.html", "Events",
 </section>
 
 {cta("Bring someone with you", "Share this event with family and friends, or ask us about upcoming programmes.", wa("Hello, I would like to know about upcoming programmes at FDMI."), "Ask on WhatsApp")}
-{LIGHTBOX}''', extra_ld=[event_ld(), {"@type": "Course", "@id": f"{SITE}/events.html#faith-rhema-college", "name": "Faith Rhema College: 3-Month Free Bible Course", "description": "Free Bible course in collaboration with Fivestar Ministerial World Alliance, USA: " + ", ".join(RHEMA_PROGRAMS) + ". Classes on Saturdays and Sundays. January 2027 admissions open.", "provider": {"@type": "EducationalOrganization", "name": "Faith Rhema College", "sameAs": f"{SITE}/events.html#faith-rhema-college"}, "image": [f"{SITE}/assets/flyers/faith-rhema-college.jpg"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "GHS", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Onsite", "startDate": "2027-01", "courseSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Saturday", "https://schema.org/Sunday"], "repeatFrequency": "P1W"}, "location": {"@id": f"{SITE}/#church"}}}, {"@type": "Event", "@id": f"{SITE}/events.html#crossover-night", "name": "31st Crossover Night: What Says Thou 2027", "description": "The crossover service into 2027 with Bishop Victor Annan. Theme: What Says Thou 2027.", "startDate": "2026-12-31T18:30:00+00:00", "endDate": "2027-01-01T01:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/crossover-night.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}, {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
+{LIGHTBOX}''', extra_ld=[{"@type": "Course", "@id": f"{SITE}/events.html#faith-rhema-college", "name": "Faith Rhema College: 3-Month Free Bible Course", "description": "Free Bible course in collaboration with Fivestar Ministerial World Alliance, USA: " + ", ".join(RHEMA_PROGRAMS) + ". Classes on Saturdays and Sundays. January 2027 admissions open.", "provider": {"@type": "EducationalOrganization", "name": "Faith Rhema College", "sameAs": f"{SITE}/events.html#faith-rhema-college"}, "image": [f"{SITE}/assets/flyers/faith-rhema-college.jpg"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "GHS", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Onsite", "startDate": "2027-01", "courseSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Saturday", "https://schema.org/Sunday"], "repeatFrequency": "P1W"}, "location": {"@id": f"{SITE}/#church"}}}, {"@type": "Event", "@id": f"{SITE}/events.html#crossover-night", "name": "31st Crossover Night: What Says Thou 2027", "description": "The crossover service into 2027 with Bishop Victor Annan. Theme: What Says Thou 2027.", "startDate": "2026-12-31T18:30:00+00:00", "endDate": "2027-01-01T01:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/crossover-night.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}, {"@type": "Event", "@id": f"{SITE}/events.html#what-says-thou", "name": "What Says Thou: Twenty Twenty-Seven", "description": "Three nights with Bishop Victor Annan to close the year, 6:30 PM each night.", "startDate": "2026-12-29T18:30:00+00:00", "endDate": "2026-12-31T22:00:00+00:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [f"{SITE}/assets/flyers/what-says-thou.jpg"], "location": {"@id": f"{SITE}/#church"}, "organizer": {"@id": f"{SITE}/#church"}, "performer": [{"@type": "Person", "name": "Bishop Victor Annan"}]}])
 
 # ---------------------------------------------------------------- Announcements
 def ann_card(d, t, b, l, flyer):
@@ -1330,7 +1292,6 @@ The sub-communities around the church, the youth and the children, training them
 3. To help the aged.
 
 ## Upcoming events
-- At His Feet, worship all night: Friday 4 December 2026 from 8:00 PM at the church premises.
 - What Says Thou (Twenty Twenty-Seven): 29 to 31 December 2026, 6:30 PM each night, at the church premises.
 - 31st Crossover Night (Honey Night), theme What Says Thou 2027: Thursday 31 December 2026 from 6:30 PM.
 - Faith Rhema College free 3-month Bible course (with Fivestar Ministerial World Alliance, USA): January 2027 admissions open; classes Saturdays and Sundays; principal Apostle Kofi Nkunim Annan, 024 408 3914.
@@ -1356,7 +1317,7 @@ OG_CARDS = {
     "leaders": ("Leaders", "Bishop Victor Annan, Rev. Mrs Natalie Annan and the ministry team", "photos/consecration.jpg", "50% 25%"),
     "ministries": ("Ministries", "Music, prayer, missions, women, men, hospitality, protocol and ushering", "photos/worship-team.jpg", "50% 45%"),
     "sermons": ("Sermons", "Divine Service on Sundays and Study His Word on Tuesdays", "photos/hands-raised.jpg", "50% 40%"),
-    "events": ("At His Feet: worship all night", "Friday 4 December 2026, from 8:00 PM", "at-his-feet-flyer.jpg", "50% 22%"),
+    "events": ("31st Crossover Night", "Thursday 31 December 2026, from 6:30 PM", "flyers/crossover-night.jpg", "50% 18%"),
     "announcements": ("Announcements", "News for the FDMI church family", "photos/sunday-service.jpg", "40% 50%"),
     "visit": ("Plan your visit", "Service times, directions and what to expect", "photos/white-service-1.jpg", "50% 45%"),
     "gallery": ("Gallery", "Photos and video from life at FDMI", "photos/family-celebration.jpg", "50% 30%"),
