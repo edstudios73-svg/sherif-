@@ -199,7 +199,7 @@ MINISTRIES = [  # (id, name, photo, object-position, text, WhatsApp message)
     ("women", "Women Ministry", "assets/photos/women-celebration.jpg", "50% 25%",
      "The women of the church meet to pray, grow in the Word and support one another as wives, mothers and daughters of faith.",
      "Hello, I would like to join the Women Ministry."),
-    ("men", "Men Ministry", "assets/photos/fellowship-in-white.jpg", "50% 15%",
+    ("men", "Men Ministry", "assets/photos/youth-night.jpg", "45% 35%",
      "The men of the church meet for fellowship, prayer and the Word, standing together as fathers, husbands and leaders in the house.",
      "Hello, I would like to join the Men Ministry."),
     ("hospitality", "Hospitality", "assets/photos/family-celebration.jpg", "50% 30%",
@@ -229,7 +229,7 @@ GALLERY = [  # (file in assets/photos, caption)
     ("white-service-4", "Prayer under the FDMI letters"),
     ("hands-raised", "Hands raised in worship"),
     ("sunday-service", "A Sunday service"),
-    ("fellowship-in-white", "Fellowship in white"),
+    ("fellowship-in-white", "Bishop Victor Annan (right) with his father"),
     ("studio-visit", "At the studio"),
 ]
 
