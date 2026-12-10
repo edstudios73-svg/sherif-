@@ -8,7 +8,7 @@ Don't edit the generated .html files by hand.
 from pathlib import Path
 from urllib.parse import quote
 
-SITE = "https://fdmi-church.vercel.app"
+SITE = "https://fdmi-church.netlify.app"
 WA_NUM = "233596609093"
 WA = f"https://wa.me/{WA_NUM}"
 PHONES = [("059 660 9093", "+233596609093"), ("020 171 3589", "+233201713589")]

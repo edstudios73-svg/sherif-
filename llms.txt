@@ -9,7 +9,7 @@
 - GhanaPostGPS digital address: GW-0706-5202
 - Coordinates: 5.74170883, -0.35696792
 - Phone: 059 660 9093, 020 171 3589 (WhatsApp: 059 660 9093)
-- Website: https://fdmi-church.vercel.app/
+- Website: https://fdmi-church.netlify.app/
 
 ## Service times (Ghana time, GMT)
 - Sunday: Divine Service, 8:30 – 11:00 AM
@@ -49,12 +49,12 @@ The sub-communities around the church, the youth and the children, training them
 - Married to Rev. Mrs Natalie Annan, Church Administrator and Women's Ministry Director
 
 ## Pages
-- [Home](https://fdmi-church.vercel.app/)
-- [About](https://fdmi-church.vercel.app/about.html)
-- [Leaders](https://fdmi-church.vercel.app/leaders.html)
-- [Ministries](https://fdmi-church.vercel.app/ministries.html)
-- [Sermons](https://fdmi-church.vercel.app/sermons.html)
-- [Events](https://fdmi-church.vercel.app/events.html)
-- [Announcements](https://fdmi-church.vercel.app/announcements.html)
-- [Plan a visit](https://fdmi-church.vercel.app/visit.html)
-- [Gallery](https://fdmi-church.vercel.app/gallery.html)
+- [Home](https://fdmi-church.netlify.app/)
+- [About](https://fdmi-church.netlify.app/about.html)
+- [Leaders](https://fdmi-church.netlify.app/leaders.html)
+- [Ministries](https://fdmi-church.netlify.app/ministries.html)
+- [Sermons](https://fdmi-church.netlify.app/sermons.html)
+- [Events](https://fdmi-church.netlify.app/events.html)
+- [Announcements](https://fdmi-church.netlify.app/announcements.html)
+- [Plan a visit](https://fdmi-church.netlify.app/visit.html)
+- [Gallery](https://fdmi-church.netlify.app/gallery.html)
